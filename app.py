@@ -191,7 +191,7 @@ def preprocess_image_for_cataract(image_path, target_size=(224, 224)):
         img = img.resize(target_size)
         img_array = np.array(img).astype(np.float32)
         img_array = np.expand_dims(img_array, axis=0)
-        img_array = efficientnet_preprocess(img_array)  # ← THIS LINE WAS MISSING
+        img_array = efficientnet_preprocess(img_array)  
         return img_array
     except Exception as exc:
         print(f"Error preprocessing cataract image: {exc}")
